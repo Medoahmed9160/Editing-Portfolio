@@ -1,0 +1,84 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohammed Ahmed Qayati | مونتير فيديو</title>
+<meta name="claude:search" content="Arabic video editor portfolio for Mohammed Ahmed Qayati. Eighteen edits and a long story on YouTube, shown on a draggable three dimensional ring with video previews and a player, on a dark indigo stage.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Reem+Kufi:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f4f1ff;--mut:#a7a3c2;--hot:#ff5c7a;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(#23233a,#050508) #050508;background-attachment:fixed;color:var(--ink);font:300 16px/1.6 'IBM Plex Sans Arabic',sans-serif;overflow-x:hidden}
+header{text-align:center;padding:32px 16px 0}
+h1{font:800 clamp(1.4rem,4.5vw,2.6rem)/1.2 Syne,sans-serif;margin:0}
+header p{margin:4px 0;color:var(--mut)}
+button{font:inherit;color:inherit;background:none;border:1px solid #ffffff33;border-radius:99px;padding:5px 18px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#111}
+button:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+nav,.ctl,footer div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 16px}
+#stage{--w:min(280px,46vw);position:relative;height:calc(var(--w)*1.3 + 190px);perspective:1100px;touch-action:pan-y;cursor:grab;direction:ltr;overflow:hidden;user-select:none}
+#ring{position:absolute;left:50%;top:50px;width:var(--w);height:calc(var(--w)*1.3);margin-left:calc(var(--w)/-2);transform-style:preserve-3d}
+.card{position:absolute;inset:0;padding:0;border:0;border-radius:14px;overflow:hidden;background:#000;-webkit-box-reflect:below 8px linear-gradient(transparent 70%,#0005)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.card img.bg{object-fit:cover;filter:blur(14px) brightness(.6);transform:scale(1.2)}
+.card span{position:absolute;inset:auto 0 0;padding:40px 16px 16px;background:linear-gradient(transparent,#000e);direction:rtl;text-align:left;font:700 1.35rem 'Reem Kufi',sans-serif}
+#info{text-align:center;min-height:56px;color:var(--mut)}
+dialog{width:min(1000px,96vw);background:#000;color:var(--ink);border:1px solid #ffffff22;border-radius:14px;padding:12px}
+dialog::backdrop{background:#000d}dialog video{width:100%;max-height:74vh;display:block}
+dialog div{display:flex;justify-content:space-between;gap:12px;margin-top:10px;align-items:center}
+footer{text-align:center;padding:40px 0}footer h2{font:600 1.8rem 'Reem Kufi',sans-serif;margin:0}
+section{width:min(640px,92vw);margin:40px auto 0;text-align:center;padding:28px 16px;border:1px solid #ffffff22;border-radius:20px;background:#ffffff0a}section h2{font:600 1.8rem 'Reem Kufi',sans-serif;margin:0}section a{display:inline-block;margin:6px;background:var(--hot);color:#14040a;font-weight:500;border-radius:99px;padding:10px 24px;text-decoration:none}
+footer a{color:var(--ink);border:1px solid var(--hot);border-radius:99px;padding:6px 18px;text-decoration:none}
+</style></head><body>
+<header><h1 dir="ltr">Mohammed Ahmed Qayati</h1><p>مونتير فيديو، ومونتاجي من غير موسيقى.</p><p>اسحب الحلقة ودوس على العمل اللي قدامك.</p></header>
+<nav id="n"></nav>
+<div id="stage"><div id="ring"></div></div>
+<div id="info" aria-live="polite"></div>
+<div class="ctl"><button id="pr">السابق</button><button id="pl">شغّل الفيديو</button><button id="nx">التالي</button></div>
+<section><h2>أعمال طويلة</h2><p>قصص وفيديوهات أطول، من غير موسيقى.</p><a href="https://youtu.be/CxOtnyeB994" target="_blank" rel="noopener">▶ القصة الأولى</a><a href="https://youtu.be/9qbSlw0G-cQ" target="_blank" rel="noopener">▶ القصة التانية</a><a href="https://drive.google.com/file/d/1FiXuDUzeEduvI50g2C38TeaKASuNMKc7/view?usp=sharing" target="_blank" rel="noopener">▶ فيديو رأس السنة</a></section>
+<footer><h2>عندك فكرة؟ كلّمني</h2><div id="c"></div></footer>
+<dialog id="d" aria-label="مشغّل الفيديو"><video id="p" controls playsinline></video><div><b id="t"></b><button id="x">إغلاق</button></div></dialog>
+<script>
+const CONTACT=[['واتساب: 01050900031','https://wa.me/201050900031'],['اتصال','tel:+201050900031'],['medoahmed9160@gmail.com','mailto:medoahmed9160@gmail.com']];
+const V=[
+['50','دورك مع الـAI','ريلز تقني','ترجمة على الشاشة وجرافيك فوق الكلام','1:12'],
+['01','قعدة على السطح','محتوى دعوي','حوار مباشر مع لقطات قرآنية','2:16'],
+['03','قهوة وتلاوة','سينمائي','لقطات قريبة وتلوين هادي','1:23'],
+['04','الطريق إلى الله','محتوى دعوي','حديث وسط مشاهد الغروب','3:33'],
+['28','سعادة ولا متعة؟','محتوى دعوي','عناوين مرسومة وشواهد على الشاشة','2:21'],
+['36','كلام من القلب','محتوى دعوي','أكتر من متحدث في إيقاع واحد','1:56'],
+['37','إني اكتفيت','تايبوجرافي','الكلمة بتتحرك مع الصوت','0:33'],
+['40','من الطبيعة','سينمائي','انتقالات ناعمة بين المشاهد','2:27'],
+['51','سورة الرعد','تلاوات','بصوت القارئ مهدي، برواية قالون','1:08'],
+['52','سورة الإنسان','تلاوات','بصوت القارئ جعفر السعدي، برواية ورش','4:45'],
+['53','سورة الزمر','تلاوات','بصوت القارئ عبدالله أبو بكر','0:46'],
+['54','حكايات','تايبوجرافي','قصيدة بحروف متحركة','0:49'],
+['55','وليتك ترضى','تايبوجرافي','خط عربي ولقطات مدمجة','0:16'],
+['56','سلام على الدنيا','تايبوجرافي','أبيات على خلفية ورقية','0:33'],
+['57','رسالة للمسلم','تايبوجرافي','كلمات بتتبني مع الصوت','0:46'],
+['58','حكم الاحتفال بالمولد','محتوى دعوي','تجميع كلام المشايخ في فيديو واحد','2:59'],
+['59','أصوات بتتلاقى','محتوى دعوي','شاشة مقسومة بين أكتر من صوت','2:25'],
+['60','الأثر يبقى','تايبوجرافي','رسالة قصيرة','0:13']];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let L=V,a=0,vel=0,down=null,goal=null;
+const mod=(x,y)=>((x%y)+y)%y,front=()=>mod(Math.round(-a/60),L.length);
+const F=[0,1,2,3,4,5].map(i=>{const e=document.createElement('button');e.className='card';e.innerHTML='<img class="bg" alt="" draggable="false"><img alt="" draggable="false"><span></span>';e.onclick=ev=>{if(ev.detail===0)pick(i)};ring.append(e);return e});
+let shown='';
+function draw(){const w=ring.offsetWidth;ring.style.transform=`translateZ(${-w}px) rotateX(-7deg) rotateY(${a}deg)`;
+F.forEach((e,i)=>{const m=i+6*Math.round((-a/60-i)/6),k=mod(m,L.length),v=L[k];e.dataset.m=m;e.style.transform=`rotateY(${i*60}deg) translateZ(${w*1.05}px)`;
+if(e.dataset.v!==v[0]){e.dataset.v=v[0];const[x,y,s]=e.children;x.src=y.src=`p${v[0]}.jpg`;y.alt=v[1];s.textContent=v[1]}});
+const v=L[front()],txt=`${front()+1} من ${L.length}<br>${v[2]}، ${v[4]}<br>${v[3]}`;if(txt!==shown)info.innerHTML=shown=txt}
+function pick(i){const m=+F[i].dataset.m;if(m===Math.round(-a/60))play();else goal=-m*60}
+function play(){const v=L[front()];p.src=`v${v[0]}.mp4`;t.textContent=v[1];d.showModal();p.play().catch(()=>{})}
+function build(k){L=V.filter(v=>k==='الكل'||v[2]===k);a=0;vel=0;goal=null;F.forEach(e=>delete e.dataset.v);draw()}
+const step=n=>goal=(Math.round((goal??a)/60)-n)*60;
+stage.onpointerdown=e=>{down={x:e.clientX,y:e.clientY,last:e.clientX,card:e.target.closest('.card'),moved:false};goal=null;vel=0};
+addEventListener('pointermove',e=>{if(!down)return;if(Math.abs(e.clientX-down.x)>6)down.moved=true;if(down.moved){vel=(e.clientX-down.last)*.3;a+=vel}down.last=e.clientX});
+addEventListener('pointerup',e=>{const q=down;down=null;if(q&&!q.moved&&q.card&&Math.abs(e.clientY-q.y)<10)pick(F.indexOf(q.card))});
+addEventListener('pointercancel',()=>down=null);
+nx.onclick=()=>step(1);pr.onclick=()=>step(-1);pl.onclick=play;
+onkeydown=e=>{if(d.open)return;if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1)};
+(function loop(){if(!d.open){if(goal!==null)a+=(goal-a)*.08;else if(!down){vel+=((still?0:.18)-vel)*.03;a+=vel}draw()}requestAnimationFrame(loop)})();
+for(const k of['الكل',...new Set(V.map(v=>v[2]))]){const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',k==='الكل');b.onclick=()=>{[...n.children].forEach(x=>x.setAttribute('aria-pressed',x===b));build(k)};n.append(b)}
+
+x.onclick=()=>d.close();d.onclose=()=>p.pause();
+for(const[a,u]of CONTACT){const e=document.createElement('a');e.href=u;e.target='_blank';e.dir='auto';e.textContent=a;c.append(e)}
+</script></body></html>
